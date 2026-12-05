@@ -4,19 +4,19 @@ queue_rules:
     queue_conditions:
       - author=puremourning
       - base=master
-      - status-success=code-review/reviewable
+      - check-success=code-review/reviewable
       - "#changes-requested-reviews-by=0"
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
     merge_conditions:
       # CI https://doc.mergify.io/conditions.html#github-actions
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
       #- status-success=MacOS (nvim)
 
@@ -26,15 +26,15 @@ queue_rules:
       - author=VimspectorUpdateBot
       - label=auto
       - base=master
-      - status-success=code-review/reviewable
+      - check-success=code-review/reviewable
       - "#approved-reviews-by>=1"
       - "#changes-requested-reviews-by=0"
     merge_conditions:
       # CI https://doc.mergify.io/conditions.html#github-actions
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
       #- status-success=MacOS (nvim)
 
@@ -43,21 +43,21 @@ queue_rules:
     queue_conditions:
       - author!=puremourning
       - base=master
-      - status-success=code-review/reviewable
+      - check-success=code-review/reviewable
       - "#approved-reviews-by>=1"
       - "#changes-requested-reviews-by=0"
       - approved-reviews-by=puremourning
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
     merge_conditions:
       # CI https://doc.mergify.io/conditions.html#github-actions
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
       #- status-success=MacOS (nvim)
 
@@ -66,10 +66,10 @@ queue_rules:
     # These define the conditions to get out of the merge queue
     merge_conditions:
       # CI https://doc.mergify.io/conditions.html#github-actions
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
       #- status-success=MacOS (nvim)
 
@@ -81,15 +81,15 @@ pull_request_rules:
       - author!=puremourning
       - base=master
       # Review
-      - status-success=code-review/reviewable
+      - check-success=code-review/reviewable
       - "#approved-reviews-by>=1"
       - "#changes-requested-reviews-by=0"
       - approved-reviews-by=puremourning
       # CI https://doc.mergify.io/conditions.html#github-actions
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
       #- status-success=MacOS (nvim)
     actions:
@@ -105,10 +105,10 @@ priority_rules:
   - name: priority for queue `duplicated default from Merge owner PR when all checks passed`
     conditions:
       - author=puremourning
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
     priority: 2750
     allow_checks_interruption: true
@@ -122,14 +122,14 @@ priority_rules:
     conditions:
       - author!=puremourning
       - base=master
-      - status-success=code-review/reviewable
+      - check-success=code-review/reviewable
       - "#approved-reviews-by>=1"
       - "#changes-requested-reviews-by=0"
       - approved-reviews-by=puremourning
-      - status-success=PythonLint
-      - status-success=VimscriptLint
-      - status-success=Linux (vim)
-      - status-success=Linux (nvim)
+      - check-success=PythonLint
+      - check-success=VimscriptLint
+      - check-success=Linux (vim)
+      - check-success=Linux (nvim)
       # - status-success=MacOS (vim)
     priority: 2250
     allow_checks_interruption: true
