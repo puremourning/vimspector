@@ -51,7 +51,7 @@ GADGETS = {
                                                                 root,
                                                                 gadget ),
     'all': {
-      'version': '1.29.3',
+      'version': '1.32.2',
       "adapters": {
         "vscode-cpptools": {
           "name": "cppdbg",
@@ -74,32 +74,32 @@ GADGETS = {
     'linux': {
       'file_name': 'cpptools-linux-x64.vsix',
       'checksum':
-        '86f205fa618982aadee1638e87cbc923db478cb9bb06ba20984755cad7674184',
+        '2931836d7fd3d41868631123a8f98f4c0932363183115d40a389cc2211e91b2b',
     },
     'linux_arm64': {
       'file_name': 'cpptools-linux-arm64.vsix',
       'checksum':
-        '7453a551e8428b0f256733b1ede37afdee77214707866af3c33567b1078306ad',
+        'e2097ab158160245765c914e8a955b0540c61b59dc9b8d538d2a059d15bbf26d',
     },
     'linux_armv7': {
       'file_name': 'cpptools-linux-arm32.vsix',
       'checksum':
-        '7db91fdde794d6e13d608ca58922fa91837301b8536edca540e2e32c90df68ae',
+        '43d19e1c451137ceda0b5de589fc8144a9cce235ab7ad5822e68df1aa7d4bd54',
     },
     'macos': {
       'file_name': 'cpptools-macOS-x64.vsix',
       'checksum':
-        '02be992d129a391357bdcef134baffb172ef3f51c8dc3b94b5ad0df212f8f0d6',
+        '9a1da88b45eac50a2720b2d4a6135503c45c3998a3614833cf0a0f6f9f27ef93',
     },
     'macos_arm64': {
       'file_name': 'cpptools-macOS-arm64.vsix',
       'checksum':
-        '768b4ea2c6c9bbf6e87ee5931f2f007106d6ce28c3152b551484bb6b73cdedce',
+        '10c92aed8d04a3adbd1b35baa432f55188a3caf2d4eaca7b6313da2a6d2f6bab',
     },
     'windows': {
       'file_name': 'cpptools-windows-x64.vsix',
       'checksum':
-        '2da32536c180b946b59d94c7269211fd2f7a9e243e854239c7f69d2299c1858a',
+        'e6060d4fd4dd34f7e8519bbdeba6338636139562e6d5b534ca6fe22702d04ee7',
       "adapters": {
         "vscode-cpptools": {
           "name": "cppdbg",
@@ -124,7 +124,7 @@ GADGETS = {
     'windows_arm64': {
       'file_name': 'cpptools-windows-arm64.vsix',
       'checksum':
-        '4d6fe48036a0841af61429f7a6e85fb4c1d47856ca4d95f08f609136de74a874',
+        'f546f5951cb4022b8a7df5c07a6f057158c00702748c0e20e8ef1a9c5e72f6f0',
     },
   },
   'debugpy': {
@@ -133,8 +133,8 @@ GADGETS = {
       'url': 'https://github.com/microsoft/debugpy/archive/${file_name}'
     },
     'all': {
-      'version': '1.8.19',
-      'file_name': 'v1.8.19.zip',
+      'version': '1.8.22',
+      'file_name': 'v1.8.22.zip',
       'checksum':
         # Note: Don't checksum this because GitHub archves are not stable.
         ''
@@ -167,10 +167,10 @@ GADGETS = {
     'all': {
       'publisher': 'vscjava',
       'extension': 'vscode-java-debug',
-      'version': '0.58.2025121609', # '0.58.4',
-      'file_name': 'vscjava.vscode-java-debug-0.58.4.vsix',
+      'version': '0.60.0',
+      'file_name': 'vscjava.vscode-java-debug-0.60.0.vsix',
       'checksum':
-        '6e28945b136ed28435015cd6144e3dd202ae4c338bbcafebd83a0f112f0bead2',
+        '083098175a01e3fede64809f1d134f01833a048c7fb2f15b4a109467b6a39117',
     },
     'adapters': {
       "vscode-java": {
@@ -318,7 +318,7 @@ GADGETS = {
                                                              gadget ),
     'all': {
       'path': 'github.com/go-delve/delve/cmd/dlv',
-      'version': '1.26.0',
+      'version': '1.27.2',
     },
     'adapters': {
       "delve": {
@@ -349,10 +349,10 @@ GADGETS = {
         '${version}/${file_name}',
     },
     'all': {
-      'version': 'v1.39.1',
-      'file_name': 'php-debug-1.39.1.vsix',
+      'version': 'v1.40.2',
+      'file_name': 'php-debug-1.40.2.vsix',
       'checksum':
-        'f618e6539fe3911bba7dda026f71fbb4cf26ea2b59d180816c1ac9f079cd3afd',
+        '17631993fe800083a2fc89a6782c8bf58a79603ad201ddff60d9b59ba2345d5f',
     },
     'adapters': {
       'vscode-php-debug': {
@@ -373,10 +373,10 @@ GADGETS = {
       'format': 'tar',
     },
     'all': {
-      'file_name': 'js-debug-dap-v1.105.0.tar.gz',
-      'version': 'v1.105.0',
+      'file_name': 'js-debug-dap-v1.140.1.tar.gz',
+      'version': 'v1.140.1',
       'checksum':
-        '5c3ccc47ee77d82ba796787de452e670478d331719d9332abd49bbde8e5d479c',
+        'c72fab31bcbfdce6ad1f42adfd28eff8d4681dd3b03b5e2e6f9e72e6f9927faf',
     },
     'model': 'simple',
     'adapters': {
@@ -465,12 +465,12 @@ GADGETS = {
              '${version}/${file_name}',
     },
     'all': {
-      'version': 'v1.12.1',
+      'version': 'v1.12.3',
     },
     'linux': {
       'file_name': 'codelldb-linux-x64.vsix',
       'checksum':
-        '5d3cdacc4c6f338468ddfc129d740fafb9d856358831810df717d05fd309600a',
+        '1cd7f386598022b51a5b93b9ffa23e812b23f519cfe1833384ec4bef4bfd1be1',
       'make_executable': [
         'adapter/codelldb',
         'bin/codelldb-launch',
@@ -482,17 +482,17 @@ GADGETS = {
     'linux_arm64': {
       'file_name': 'codelldb-linux-arm64.vsix',
       'checksum':
-        'eddb73528c8fe843b24e71a15a60a21367c2b001c1b55af91cec2dcf5dc8cf73',
+        '0887f67d440554617894266f80706b700907c36b95e6e49d23b95a0e05318101',
     },
     'linux_armv7': {
       'file_name': 'codelldb-linux-armhf.vsix',
       'checksum':
-        '168ee77e5a602d2449b773967b61272a3de48f44814ac1488e5c05fc974dd6e3',
+        '20294f0ea876a73c662bb09b1814551a859dc77156564b62c75acf1088ecaf30',
     },
     'macos': {
       'file_name': 'codelldb-darwin-x64.vsix',
       'checksum':
-        '667739305c94dc9a453d30d60e2933b9565bb57a5e2f9de6d524086d2592b039',
+        'e25cc716b94c62c07fec268ff2785d2b797245b160502baef8b9c970a0c4d8e8',
       'make_executable': [
         'adapter/codelldb',
         'bin/codelldb-launch',
@@ -504,12 +504,12 @@ GADGETS = {
     'macos_arm64': {
       'file_name': 'codelldb-darwin-arm64.vsix',
       'checksum':
-        '13297074f9eb4d96387a631a3d844e488d24f68b0354b8b91805118456e89695',
+        '2f114a990e1b368dd1dbd33c80c0e719767af2d228391ec0df0571c957f9ac91',
     },
     'windows': {
       'file_name': 'codelldb-win32-x64.vsix',
       'checksum':
-        'b87bcc9851a2e502e2c696d0d3b1c4ca5ce2b421f07fceb350f155f77df050b6',
+        'a916e509308dac817732f63ca604a8b93ed29cd16f38a2fa9f0b64ed58e8f51a',
       'make_executable': []
     },
     'adapters': {
