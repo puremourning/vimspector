@@ -2324,7 +2324,17 @@ class DebugSession( object ):
     return self._breakpoints.AddFunctionBreakpoint( function, options )
 
 
+def _RuntimePathFiles( pattern ):
+  # Plugins can provide adapters and configurations in their runtime
+  # directories, using the same layout as VIMSPECTOR_HOME (minus the OS):
+  #   vimspector/gadgets/*.json
+  #   vimspector/configurations/<filetype>/*.json
+  # These are read first, so anything else overrides them.
+  return utils.Call( 'globpath', vim.options[ 'runtimepath' ], pattern, 0, 1 )
+
+
 def PathsToAllGadgetConfigs( vimspector_base, current_file ):
+  yield from _RuntimePathFiles( 'vimspector/gadgets/*.json' )
   yield install.GetGadgetConfigFile( vimspector_base )
   for p in sorted( glob.glob(
     os.path.join( install.GetGadgetConfigDir( vimspector_base ),
@@ -2336,6 +2346,9 @@ def PathsToAllGadgetConfigs( vimspector_base, current_file ):
 
 
 def PathsToAllConfigFiles( vimspector_base, current_file, filetypes ):
+  for ft in filetypes + [ '_all' ]:
+    yield from _RuntimePathFiles( f'vimspector/configurations/{ ft }/*.json' )
+
   for ft in filetypes + [ '_all' ]:
     for p in sorted( glob.glob(
       os.path.join( install.GetConfigDirForFiletype( vimspector_base, ft ),

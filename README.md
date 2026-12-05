@@ -450,6 +450,20 @@ its extension manager to install the relevant extension. You can then configure
 the adapter manually in the `adapters` section of your `.vimspector.json` or in
 a `gadgets.json` or in `g:vimspector_adapters`.
 
+Vim plugins can also provide adapters and configurations for vimspector, for
+example where the debug adapter is installed by the plugin or alongside the
+project rather than by vimspector. Vimspector reads these files in all
+directories in `'runtimepath'`:
+
+* `vimspector/gadgets/*.json` - `adapters`, in the same format as
+  `.gadgets.json`
+* `vimspector/configurations/<filetype>/*.json` - `configurations`, in the same
+  format as `.vimspector.json`
+
+These are read before vimspector's own gadget and configuration files and the
+project's `.vimspector.json`, so any of those can override them. See
+[the configuration docs][vimspector-ref-files] for the full order.
+
 PRs are always welcome to add supported languages (which roughly translates to
 updating `python/vimspector/gadgets.py` and testing it).
 
@@ -2878,6 +2892,7 @@ let g:vimspector_configurations = {
 [vimspector-ref-var]: https://puremourning.github.io/vimspector/configuration.html#replacements-and-variables
 [vimspector-ref-exception]: https://puremourning.github.io/vimspector/configuration.html#exception-breakpoints
 [vimspector-ref-config-selection]: https://puremourning.github.io/vimspector/configuration.html#configuration-selection
+[vimspector-ref-files]: https://puremourning.github.io/vimspector/configuration.html#files-and-locations
 [debugpy]: https://github.com/microsoft/debugpy
 [YouCompleteMe]: https://github.com/ycm-core/YouCompleteMe#java-semantic-completion
 [remote-debugging]: https://puremourning.github.io/vimspector/configuration.html#remote-debugging-support
