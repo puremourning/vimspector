@@ -394,6 +394,8 @@ named `example-adapter` in a later file _completely replaces_ a previous
 definition.
 
 * The contents of `g:vimspector_adapters` vim variable (dict)
+* `vimspector/gadgets/*.json` in each directory in `'runtimepath'`, i.e.
+  adapters provided by Vim plugins.
 * `<vimspector home>/gadgets/<OS>/.gadgets.json` - the file written by
   `install_gadget.py` and not usually edited by users.
 * `<vimspector home>/gadgets/<OS>/.gadgets.d/*.json` (sorted alphabetically).
@@ -453,6 +455,8 @@ further restrict project configurations by filetype.
 There are two locations for debug configurations for a project:
 
 * `g:vimspector_configurations` vim variable (dict)
+* `vimspector/configurations/<filetype>/*.json` in each directory in
+  `'runtimepath'`, i.e. configurations provided by Vim plugins.
 * `<vimspector home>/configurations/<OS>/<filetype>/*.json`
 * `.vimspector.json` in the project source
 
