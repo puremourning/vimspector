@@ -3,7 +3,7 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LC_ALL C.UTF-8
 
-ARG NODE_MAJOR=18
+ARG NODE_MAJOR=22
 RUN apt-get update && \
   apt-get install -y curl \
                      dirmngr \
