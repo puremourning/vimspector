@@ -173,6 +173,11 @@ def CleanUpHiddenBuffer( buf ):
       raise
 
 
+def WipeBuffer( buffer_number ):
+  if buffer_number and int( vim.eval( f'bufexists( { buffer_number } )' ) ):
+    vim.command( f'bwipeout! { buffer_number }' )
+
+
 def SetUpScratchBuffer( buf, name ):
   SetUpHiddenBuffer( buf, name )
   buf.options[ 'bufhidden' ] = 'wipe'

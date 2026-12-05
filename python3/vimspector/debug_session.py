@@ -673,6 +673,10 @@ class DebugSession( object ):
     vim.vars[ 'vimspector_resetting' ] = 1
     self._logger.info( "Debugging complete." )
 
+    terminal_buffer_number = None
+    if self._codeView:
+      terminal_buffer_number = self._codeView.TerminalBufferNumber()
+
     if self.HasUI():
       self._logger.debug( "Clearing down UI" )
       with utils.NoAutocommands():
@@ -683,6 +687,14 @@ class DebugSession( object ):
       vim.command( 'tabclose!' )
     else:
       self._ResetUI()
+
+    # Wipe the runInTerminal buffer explicitly. Otherwise whether it survives
+    # the session depends on a race: if the job is still running when the UI
+    # tab is closed, the buffer is deleted, but if it already finished (e.g.
+    # the adapter killed the debuggee) it is merely hidden and stays listed.
+    # This must happen after closing the tab: wiping it earlier closes its
+    # window, which may be the last one in the tab.
+    utils.WipeBuffer( terminal_buffer_number )
 
     self._breakpoints.SetDisassemblyManager( None )
     utils.SetSessionWindows( {

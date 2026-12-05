@@ -189,6 +189,11 @@ class CodeView( object ):
     # TODO: just the file ?
     self._DisplayPC()
 
+  def TerminalBufferNumber( self ):
+    if self._terminal is None:
+      return None
+    return self._terminal.buffer_number
+
   def LaunchTerminal( self, params ):
     self._terminal = terminal.LaunchTerminal( self._api_prefix,
                                               params,
