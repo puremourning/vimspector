@@ -185,19 +185,14 @@ class CodeView( object ):
       utils.CleanUpHiddenBuffer( b )
     self._scratch_buffers = []
 
-    # Wipe the runInTerminal buffer explicitly. Otherwise whether it survives
-    # the session depends on a race: if the job is still running when the UI
-    # tab is closed, the buffer is deleted, but if it already finished (e.g.
-    # the adapter killed the debuggee) it is merely hidden and stays listed.
-    if self._terminal is not None:
-      buffer_number = self._terminal.buffer_number
-      if buffer_number and int( vim.eval( f'bufexists( { buffer_number } )' ) ):
-        vim.command( f'bwipeout! { buffer_number }' )
-      self._terminal = None
-
   def Refresh( self ):
     # TODO: just the file ?
     self._DisplayPC()
+
+  def TerminalBufferNumber( self ):
+    if self._terminal is None:
+      return None
+    return self._terminal.buffer_number
 
   def LaunchTerminal( self, params ):
     self._terminal = terminal.LaunchTerminal( self._api_prefix,
