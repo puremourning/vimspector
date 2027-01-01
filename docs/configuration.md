@@ -551,6 +551,9 @@ If any single configuration is found with `"default": true`, that one is used.
 
 Otherwise, the user is prompted to select a configuration to use.
 
+Optionally, if configuration contains a key `"hidden": true` then this configuration
+will NOT be shown in the prompt list.
+
 #### Specifying a default configuration
 
 As noted, you can specify a default configuration with `"default": true`:
