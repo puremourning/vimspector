@@ -273,7 +273,7 @@ class DebugSession( object ):
       # Always display the menu
       configuration_name = utils.SelectFromList(
         'Which launch configuration?',
-        sorted( configurations.keys() ) )
+        sorted( {k: v for k, v in configurations.items() if not k.startswith(".")}.keys() ) )
     elif ( len( configurations ) == 1 and
            next( iter( configurations.values() ) ).get( "autoselect", True ) ):
       configuration_name = next( iter( configurations.keys() ) )
@@ -288,7 +288,7 @@ class DebugSession( object ):
       else:
         configuration_name = utils.SelectFromList(
           'Which launch configuration?',
-          sorted( configurations.keys() ) )
+          sorted( {k: v for k, v in configurations.items() if not k.startswith(".")}.keys() ) )
 
     if not configuration_name or configuration_name not in configurations:
       return
