@@ -321,6 +321,10 @@
                 "type": "boolean",
                 "description": "When false, this configuration is _never_ picked by default"
               },
+              "hidden": {
+                "type": "boolean",
+                "description": "When true, this configuration is not shown in the selection list"
+              },
               "filetypes": {
                 "type": "array",
                 "description": "List of Vim filetypes that this configuration applies to. The configuration is only used if one of the current filetypes appears in this list, or if this list is not supplied,"
